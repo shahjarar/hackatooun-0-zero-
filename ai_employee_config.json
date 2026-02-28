@@ -1,0 +1,157 @@
+{
+  "system": {
+    "name": "AI_Employee_Vault",
+    "version": "1.0",
+    "timezone": "UTC",
+    "language": "en"
+  },
+  "directories": {
+    "vault_base": "AI_Employee_Vault",
+    "inbox": "AI_Employee_Vault/Inbox",
+    "needs_action": "AI_Employee_Vault/Needs_Action",
+    "done": "AI_Employee_Vault/Done",
+    "needs_approval": "AI_Employee_Vault/Needs_Approval",
+    "development_vault": "vault",
+    "backup_directory": "backups",
+    "scripts_directory": "scripts",
+    "skills_directory": ".claude/skills",
+    "procedural_skills_directory": "skills",
+    "log_directory": "logs",
+    "dashboard_file": "vault/Dashboard.md"
+  },
+  "scheduling": {
+    "task_processing_interval_minutes": 5,
+    "dashboard_update_interval_minutes": 5,
+    "backup_schedule": {
+      "enabled": true,
+      "frequency": "daily",
+      "time": "02:00",
+      "day_of_week": "*",
+      "day_of_month": "*"
+    },
+    "cleanup_schedule": {
+      "enabled": true,
+      "frequency": "daily",
+      "time": "03:00"
+    }
+  },
+  "backup": {
+    "enabled": true,
+    "compression": true,
+    "format": "zip",
+    "retention_count": 5,
+    "retention_days": 30,
+    "include_timestamps": true,
+    "verify_after_creation": true
+  },
+  "monitoring": {
+    "dashboard_updates": true,
+    "logging_enabled": true,
+    "log_level": "INFO",
+    "metrics_collection": true,
+    "alert_thresholds": {
+      "high_tasks_in_inbox": 50,
+      "high_tasks_needs_action": 100,
+      "low_disk_space_mb": 100
+    }
+  },
+  "skills": {
+    "executable_skills": [
+      {
+        "name": "gmail-send",
+        "enabled": true,
+        "required_env_vars": ["EMAIL_ADDRESS", "EMAIL_PASSWORD"],
+        "timeout_seconds": 60
+      },
+      {
+        "name": "linkedin-post",
+        "enabled": true,
+        "required_env_vars": ["LINKEDIN_EMAIL", "LINKEDIN_PASSWORD"],
+        "timeout_seconds": 120
+      },
+      {
+        "name": "vault-file-manager",
+        "enabled": true,
+        "required_env_vars": [],
+        "timeout_seconds": 30
+      },
+      {
+        "name": "human-approval",
+        "enabled": true,
+        "required_env_vars": [],
+        "timeout_seconds": 86400
+      }
+    ],
+    "procedural_skills": [
+      {
+        "name": "file-triage",
+        "enabled": true,
+        "location": "skills/file-triage/SKILL.md"
+      },
+      {
+        "name": "task-planner",
+        "enabled": true,
+        "location": "skills/task-planner/SKILL.md"
+      }
+    ]
+  },
+  "security": {
+    "credential_validation": true,
+    "file_permissions_check": true,
+    "access_logging": true,
+    "approval_required_for": {
+      "email_sending": true,
+      "social_media_posting": true,
+      "file_deletion": true,
+      "system_configuration_changes": true
+    }
+  },
+  "retention": {
+    "inbox_max_age_days": 30,
+    "needs_action_max_age_days": 90,
+    "needs_approval_max_age_days": 7,
+    "done_max_age_days": 365,
+    "auto_archive_done": true
+  },
+  "notifications": {
+    "enabled": false,
+    "email_notifications": {
+      "enabled": false,
+      "smtp_server": "localhost",
+      "smtp_port": 587,
+      "sender": "ai-employee@localhost"
+    },
+    "event_types": {
+      "task_completed": false,
+      "approval_needed": true,
+      "system_error": true,
+      "backup_completed": false,
+      "low_disk_space": true
+    }
+  },
+  "api": {
+    "enabled": false,
+    "host": "localhost",
+    "port": 8080,
+    "authentication_required": true,
+    "rate_limiting": {
+      "enabled": true,
+      "requests_per_minute": 60
+    }
+  },
+  "development": {
+    "debug_mode": false,
+    "test_mode": false,
+    "development_vault_used": true,
+    "sandbox_enabled": false
+  },
+  "integration": {
+    "external_systems": [],
+    "webhooks": [],
+    "data_exports": {
+      "enabled": false,
+      "format": "json",
+      "schedule": "weekly"
+    }
+  }
+}
